@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER-NEXUS | الأكاديمية والمختبر السيبراني الشامل</title>
+  <meta name="description" content="الأكاديمية والمختبر السيبراني الشامل باللغة العربية — Architected & Developed by Eng. Hosam Marzah" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', 'sans-serif'],
+            mono: ['Fira Code', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { --bg-obsidian: #030712; }
+    html { font-family: 'Cairo', system-ui, sans-serif; scroll-behavior: smooth; background-color: #030712; color: #f1f5f9; }
+    code, pre, .font-mono { font-family: 'Fira Code', ui-monospace, monospace; direction: ltr; unicode-bidi: embed; }
+    .cyber-glass {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(6, 182, 212, 0.22);
+      box-shadow: 0 8px 32px rgba(2, 6, 23, 0.45);
+    }
+    .cyber-glass-strong {
+      background: rgba(15, 23, 42, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(99, 102, 241, 0.30);
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.08);
+    }
+    .cyber-grid-bg {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(99, 102, 241, 0.11) 0%, transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+  <script defer src="/static/js/cyber_data.js"></script>
+</head>
+<body class="bg-[#030712] text-slate-100 cyber-grid-bg min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <header class="sticky top-0 z-40 cyber-glass-strong border-b border-cyan-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#hero" class="flex items-center gap-2 text-white font-extrabold text-lg whitespace-nowrap shrink-0">
+          <svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+          </svg>
+          <span class="font-mono" dir="ltr">CYBER-NEXUS</span>
+        </a>
+        <span class="hidden sm:inline-block text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0" dir="ltr">
+          Architected by Eng. Hosam Marzah
+        </span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-300">
+        <a href="#specializations" class="hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">التخصصات العشرة</a>
+        <a href="#arsenal" class="hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">الأدوات والأكواد</a>
+        <a href="#labs" class="hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">المختبر الحي</a>
+        <a href="#mitre-glossary" class="hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">القاموس وMITRE</a>
+        <a href="#charter" class="hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">الميثاق والتوجيه</a>
+      </nav>
+
+      <a href="#labs" class="px-4 py-2 rounded-xl bg-gradient-to-l from-cyan-500 to-indigo-500 text-slate-950 text-xs sm:text-sm font-extrabold hover:opacity-95 whitespace-nowrap shrink-0">
+        ابدأ المختبر الحي
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero -->
+    <section id="hero" class="pt-10 pb-14 sm:pt-14 sm:pb-18">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="cyber-glass-strong rounded-3xl p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8">
+              <div class="text-xs sm:text-sm font-mono text-cyan-300 mb-3" dir="ltr">
+                CYBER-NEXUS · Founded &amp; Architected by Eng. Hosam Marzah
+              </div>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-5" style="text-wrap: balance;">
+                CYBER-NEXUS | الأكاديمية والمختبر السيبراني الشامل
+              </h1>
+              <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mb-7">
+                منظومة تعليمية عربية مفتوحة المصدر صممها وطوّرها
+                <span class="font-mono text-cyan-300 font-semibold" dir="ltr">Eng. Hosam Marzah</span>
+                لتنقل المتعلم من الصفر إلى مستوى الخبراء عبر 10 تخصصات متدرجة (مبتدئ -> متوسط -> محترف)، و50 سؤال إتقان مرحلي، وترسانة أدوات مصنفة مع سكربتات تطبيقية، و7 مختبرات حية داخل المتصفح.
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="#specializations" class="px-5 py-3 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-sm hover:bg-cyan-400 transition-colors">
+                  استكشف 10 تخصصات متكاملة
+                </a>
+                <a href="#labs" class="px-5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm hover:border-cyan-400/50 transition-colors">
+                  تشغيل المختبرات السبعة
+                </a>
+                <a href="#arsenal" class="px-5 py-3 rounded-xl bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 font-bold text-sm hover:bg-indigo-500/25 transition-colors">
+                  موسوعة الأدوات والأكواد
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 rounded-2xl bg-slate-950/85 border border-slate-800 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-white">لوحة الإتقان والتقدم الشخصي</span>
+                <span id="overall-percent" class="text-sm font-mono font-bold text-emerald-400 tabular-nums">0%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="overall-bar" class="h-full bg-gradient-to-l from-emerald-400 via-cyan-400 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="space-y-2.5 text-xs text-slate-300 pt-1">
+                <div class="flex items-center justify-between"><span>الاختبارات المرحلية المجتازة</span><span id="stat-quizzes-done" class="font-mono text-emerald-300 tabular-nums">0 / 10</span></div>
+                <div class="flex items-center justify-between"><span>المختبرات المجرّبة</span><span id="stat-labs-done" class="font-mono text-cyan-300 tabular-nums">0 / 7</span></div>
+                <div class="flex items-center justify-between"><span>ثغرات OWASP المحلولة</span><span id="stat-owasp-done" class="font-mono text-indigo-300 tabular-nums">0 / 4</span></div>
+                <div class="flex items-center justify-between"><span>الأدلة الجنائية المفحوصة</span><span id="stat-dfir-done" class="font-mono text-cyan-300 tabular-nums">0 / 3</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mt-8 pt-6 border-t border-slate-800/80 text-center">
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/90"><div class="text-2xl font-extrabold text-cyan-400 font-mono tabular-nums" dir="ltr">10</div><div class="text-xs text-slate-300 mt-1">تخصصات (3 مستويات)</div></div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/90"><div class="text-2xl font-extrabold text-emerald-400 font-mono tabular-nums" dir="ltr">50</div><div class="text-xs text-slate-300 mt-1">سؤال إتقان مرحلي</div></div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/90"><div class="text-2xl font-extrabold text-indigo-400 font-mono tabular-nums" dir="ltr">21+</div><div class="text-xs text-slate-300 mt-1">أداة وسكربت تطبيقي</div></div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/90"><div class="text-2xl font-extrabold text-cyan-400 font-mono tabular-nums" dir="ltr">7</div><div class="text-xs text-slate-300 mt-1">مختبرات حية بالمتصفح</div></div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/90"><div class="text-2xl font-extrabold text-emerald-400 font-mono tabular-nums" dir="ltr">10</div><div class="text-xs text-slate-300 mt-1">تكتيكات MITRE ATT&amp;CK</div></div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/90"><div class="text-2xl font-extrabold text-indigo-400 font-mono tabular-nums" dir="ltr">64+</div><div class="text-xs text-slate-300 mt-1">مصطلح في القاموس</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillar 1 & 2: 10 Specializations + Milestone Micro-Quizzes -->
+    <section id="specializations" data-lazy-section="specs" class="py-14 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-sm font-semibold text-cyan-400 mb-1.5">الركيزة الأولى والثانية · من الصفر إلى الاحتراف</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white" style="text-wrap: balance;">10 تخصصات سيبرانية متدرجة واختبارات إتقان مرحلية</h2>
+          </div>
+          <p class="text-sm text-slate-400 tabular-nums">الشارات المكتسبة: <span id="specs-badge-count" class="text-emerald-400 font-bold">0</span> / 10</p>
+        </div>
+        <div id="specs-mount" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-12 cyber-glass rounded-2xl p-8 text-center text-slate-400">جاري تجهيز المنهج التفاعلي...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillar 3: Department-Mapped Arsenal & Lab Scripts -->
+    <section id="arsenal" data-lazy-section="arsenal" class="py-14 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-sm font-semibold text-indigo-400 mb-1.5">الركيزة الثالثة · موسوعة الأدوات والأكواد التطبيقية</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white" style="text-wrap: balance;">أدوات مصنفة حسب الأقسام مع أوامر حديثة وسكربتات Python/Bash</h2>
+          </div>
+          <p class="text-sm text-slate-400 tabular-nums">المعروض: <span id="tools-count" class="text-cyan-400 font-bold">21</span> أداة</p>
+        </div>
+        <div id="arsenal-mount" class="cyber-glass rounded-2xl p-8 text-center text-slate-400">جاري تحميل موسوعة الأدوات...</div>
+      </div>
+    </section>
+
+    <!-- Pillar 4: 7 Live Interactive Browser Sandboxes -->
+    <section id="labs" data-lazy-section="labs" class="py-14 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-sm font-semibold text-emerald-400 mb-1.5">الركيزة الرابعة · المختبر السيبراني الحي</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white" style="text-wrap: balance;">7 مختبرات تفاعلية تعمل مباشرة داخل المتصفح</h2>
+          </div>
+          <p class="text-sm text-slate-400 tabular-nums">المختبرات المنجزة: <span id="labs-counter" class="text-emerald-400 font-bold">0</span> / 7</p>
+        </div>
+        <div id="labs-mount" class="cyber-glass rounded-2xl p-8 text-center text-slate-400">جاري تهيئة المختبرات السبعة...</div>
+      </div>
+    </section>
+
+    <!-- Pillar 5: Glossary & MITRE ATT&CK -->
+    <section id="mitre-glossary" data-lazy-section="mitreGlossary" class="py-14 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="mitre-glossary-mount" class="cyber-glass rounded-2xl p-8 text-center text-slate-400">جاري تحميل مصفوفة MITRE وقاموس المصطلحات...</div>
+      </div>
+    </section>
+
+    <!-- Pillar 6: Mentorship & Ethical Sovereignty Charter -->
+    <section id="charter" data-lazy-section="charter" class="py-14 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="charter-mount" class="cyber-glass rounded-2xl p-8 text-center text-slate-400">جاري تحميل خطة التوجيه والميثاق الأخلاقي...</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Milestone Quiz Modal -->
+  <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="cyber-glass-strong rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <p class="text-xs text-cyan-400 font-semibold">اختبار إتقان مرحلي (5 أسئلة)</p>
+          <h3 id="modal-quiz-title" class="text-lg font-extrabold text-white"></h3>
+        </div>
+        <button id="modal-close-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-bold hover:bg-slate-700 cursor-pointer">إغلاق</button>
+      </div>
+      <div id="modal-quiz-body" class="py-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800 bg-slate-950/90 py-8 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
+      <div class="text-sm font-mono text-cyan-300 font-semibold" dir="ltr">
+        Architected &amp; Developed by Eng. Hosam Marzah | Free Cybersecurity Educational Initiative
+      </div>
+      <div class="text-xs text-slate-400">
+        CYBER-NEXUS | الأكاديمية والمختبر السيبراني الشامل — بيئة تعليمية دفاعية آمنة
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    "use strict";
+    const D = window.CYBER_NEXUS_DATA;
+    if (!D) return;
+
+    const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+    function copyText(text, btn) {
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = "تم النسخ ✓";
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else { fallbackCopy(text, done); }
+    }
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); cb();
+    }
+
+    const utf8ToB64 = (str) => {
+      const b = new TextEncoder().encode(str);
+      let s = ""; b.forEach((x) => { s += String.fromCharCode(x); }); return btoa(s);
+    };
+    const b64ToUtf8 = (b64) => {
+      const bin = atob(b64.trim());
+      return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    };
+
+    const readStore = (k, fallback) => {
+      try {
+        const v = localStorage.getItem(k);
+        return v ? JSON.parse(v) : fallback;
+      } catch { return fallback; }
+    };
+
+    const state = {
+      passedSpecs: readStore("cn_passed_specs", {}),
+      visitedLabs: readStore("cn_visited_labs", []),
+      solvedOwasp: readStore("cn_solved_owasp", []),
+      solvedDfir: readStore("cn_solved_dfir", []),
+      activeSpecId: D.SPECIALIZATIONS[0].id,
+      activeTierIdx: 0,
+      toolDept: "الكل",
+      toolQuery: "",
+      activeLab: "terminal",
+      termLines: [{ t: "out", text: "CYBER-NEXUS Virtual Shell v3.0 (Safe Sandbox)\nالأوامر المدعومة: nmap, whois, dig, volatility, exiftool, yara, grep, ls, cat, base64, clear, help" }],
+      owaspId: "sqli",
+      owaspFeedback: null,
+      dfirId: D.FORENSICS_ARTIFACTS[0].id,
+      dfirChoice: null,
+      yaraRule: D.YARA_PRESETS[0].rule,
+      yaraSampleId: D.YARA_SAMPLES[0].id,
+      socFilter: "ALL",
+      socEvaluated: false,
+      cryptoMode: "b64enc",
+      cryptoInput: "CYBER-NEXUS | Eng. Hosam Marzah",
+      jwtInput: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAxIiwicm9sZSI6ImFuYWx5c3QiLCJuYW1lIjoiQ3liZXIgU3R1ZGVudCJ9.sig",
+      pwInput: "Cyber@Nexus#2026!",
+      mitreId: D.MITRE_TACTICS[0].id,
+      glossaryQuery: "",
+      mounted: {}
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem("cn_passed_specs", JSON.stringify(state.passedSpecs));
+        localStorage.setItem("cn_visited_labs", JSON.stringify(state.visitedLabs));
+        localStorage.setItem("cn_solved_owasp", JSON.stringify(state.solvedOwasp));
+        localStorage.setItem("cn_solved_dfir", JSON.stringify(state.solvedDfir));
+      } catch {}
+      updateStats();
+    }
+
+    function markLab(id) {
+      if (!state.visitedLabs.includes(id)) { state.visitedLabs.push(id); saveState(); }
+    }
+
+    function updateStats() {
+      const qCount = Object.values(state.passedSpecs).filter((x) => x && x.passed).length;
+      const pct = Math.min(100, Math.round((qCount / 10) * 40 + (state.visitedLabs.length / 7) * 30 + (state.solvedOwasp.length / 4) * 15 + (state.solvedDfir.length / 3) * 15));
+      document.getElementById("overall-percent").textContent = pct + "%";
+      document.getElementById("overall-bar").style.width = pct + "%";
+      document.getElementById("stat-quizzes-done").textContent = qCount + " / 10";
+      document.getElementById("stat-labs-done").textContent = state.visitedLabs.length + " / 7";
+      document.getElementById("stat-owasp-done").textContent = state.solvedOwasp.length + " / 4";
+      document.getElementById("stat-dfir-done").textContent = state.solvedDfir.length + " / 3";
+      const sb = document.getElementById("specs-badge-count");
+      if (sb) sb.textContent = String(qCount);
+      const lc = document.getElementById("labs-counter");
+      if (lc) lc.textContent = String(state.visitedLabs.length);
+    }
+
+    // --- Render Pillar 1 & 2: Specializations + Milestone Quiz ---
+    function renderSpecs() {
+      const mount = document.getElementById("specs-mount");
+      const spec = D.SPECIALIZATIONS.find((s) => s.id === state.activeSpecId) || D.SPECIALIZATIONS[0];
+      const tier = spec.tiers[state.activeTierIdx] || spec.tiers[0];
+      const badge = state.passedSpecs[spec.id];
+
+      const listHtml = D.SPECIALIZATIONS.map((s) => {
+        const active = s.id === spec.id;
+        const done = state.passedSpecs[s.id] && state.passedSpecs[s.id].passed;
+        return `<button type="button" data-spec-id="${s.id}" class="text-right w-full p-3.5 rounded-xl border transition-colors cursor-pointer ${active ? "cyber-glass-strong border-cyan-400/60 text-white" : "bg-slate-900/55 border-slate-800 text-slate-300 hover:border-slate-700"}">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-mono text-cyan-400 tabular-nums">${s.order} · ${esc(s.duration)}</span>
+            ${done ? '<span class="text-emerald-400 font-bold">✓ شارة الإتقان</span>' : ""}
+          </div>
+          <div class="text-sm font-bold leading-snug">${esc(s.title)}</div>
+          <div class="text-[11px] font-mono text-slate-400 truncate mt-0.5" dir="ltr">${esc(s.en)}</div>
+        </button>`;
+      }).join("");
+
+      const tierTabs = spec.tiers.map((t, i) => `
+        <button type="button" data-tier-idx="${i}" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${i === state.activeTierIdx ? "bg-cyan-500 text-slate-950" : "bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40"}">
+          ${esc(t.level)} (${esc(t.enLevel)})
+        </button>`).join("");
+
+      mount.innerHTML = `
+        <div class="lg:col-span-4 flex flex-col gap-2.5">${listHtml}</div>
+        <div class="lg:col-span-8 cyber-glass rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-slate-800">
+            <div>
+              <div class="text-xs text-cyan-400 font-semibold mb-1">التخصص ${spec.order} · ${esc(spec.duration)}</div>
+              <h3 class="text-2xl font-extrabold text-white">${esc(spec.title)}</h3>
+              <p class="text-xs font-mono text-indigo-300 mt-1" dir="ltr">${esc(spec.en)}</p>
+            </div>
+            <button id="open-spec-quiz" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-emerald-500 to-cyan-500 text-slate-950 text-xs sm:text-sm font-extrabold hover:opacity-95 cursor-pointer whitespace-nowrap shrink-0">
+              اختبر إتقانك للمرحلة ${badge ? `(${badge.score}/5)` : ""}
+            </button>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed mt-4 mb-5">${esc(spec.summary)}</p>
+          <div class="flex flex-wrap gap-2 mb-5">${tierTabs}</div>
+          <div class="p-5 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-4">
+            <div>
+              <h4 class="text-xs font-bold text-cyan-400 mb-2">المهارات الأساسية لمستوى ${esc(tier.level)}</h4>
+              <ul class="space-y-1.5 text-sm text-slate-200">
+                ${tier.skills.map((sk) => `<li>• ${esc(sk)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="pt-3 border-t border-slate-800/80">
+              <h4 class="text-xs font-bold text-emerald-400 mb-1.5">سير العمل التطبيقي الواقعي (Real-World Workflow)</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">${esc(tier.workflow)}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-slate-400">الشهادات المهنية المرتبطة:</span>
+              <span class="text-xs font-mono text-indigo-300" dir="ltr">${esc(tier.certs.join("  ·  "))}</span>
+            </div>
+          </div>
+        </div>`;
+
+      mount.querySelectorAll("[data-spec-id]").forEach((b) => {
+        b.addEventListener("click", () => { state.activeSpecId = b.dataset.specId; state.activeTierIdx = 0; renderSpecs(); });
+      });
+      mount.querySelectorAll("[data-tier-idx]").forEach((b) => {
+        b.addEventListener("click", () => { state.activeTierIdx = Number(b.dataset.tierIdx); renderSpecs(); });
+      });
+      document.getElementById("open-spec-quiz").addEventListener("click", () => openSpecQuiz(spec));
+    }
+
+    function openSpecQuiz(spec) {
+      const modal = document.getElementById("quiz-modal");
+      document.getElementById("modal-quiz-title").textContent = spec.title;
+      const body = document.getElementById("modal-quiz-body");
+      let answers = {};
+
+      function renderModalQuestions() {
+        const answeredCount = Object.keys(answers).length;
+        const score = spec.quiz.reduce((acc, q, i) => (answers[i] === q.ans ? acc + 1 : acc), 0);
+        let summaryHtml = "";
+        if (answeredCount === spec.quiz.length) {
+          const passed = score >= 4;
+          state.passedSpecs[spec.id] = { score, passed };
+          saveState();
+          renderSpecs();
+          summaryHtml = `<div class="p-4 rounded-xl border ${passed ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200" : "bg-amber-500/15 border-amber-500/40 text-amber-200"} text-sm font-bold">
+            النتيجة النهائية: ${score} / 5 — ${passed ? "ممتاز! تم منحك شارة الإتقان لهذا المسار وحفظها في جهازك." : "تحتاج إلى 4/5 لاجتياز الشارة. راجع التوضيحات وأعد المحاولة!"}
+          </div>`;
+        }
+        body.innerHTML = summaryHtml + spec.quiz.map((q, qi) => {
+          const chosen = answers[qi];
+          const done = chosen !== undefined;
+          return `<div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2.5">
+            <div class="text-sm font-bold text-white">${qi + 1}. ${esc(q.q)}</div>
+            <div class="space-y-1.5">
+              ${q.opts.map((opt, oi) => {
+                let cls = "bg-slate-900 border-slate-800 text-slate-200 hover:border-cyan-500/40";
+                if (done) {
+                  if (oi === q.ans) cls = "bg-emerald-500/20 border-emerald-500/50 text-emerald-200 font-bold";
+                  else if (chosen === oi) cls = "bg-rose-500/20 border-rose-500/50 text-rose-200";
+                  else cls = "bg-slate-900/40 border-slate-800/50 text-slate-500";
+                }
+                return `<button type="button" ${done ? "disabled" : ""} data-qi="${qi}" data-oi="${oi}" class="w-full text-right px-3 py-2 rounded-lg border text-xs sm:text-sm ${done ? "" : "cursor-pointer"} ${cls}">${esc(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${done ? `<div class="text-xs text-cyan-200 bg-cyan-950/30 border border-cyan-500/20 p-2.5 rounded-lg">${esc(q.exp)}</div>` : ""}
+          </div>`;
+        }).join("");
+
+        body.querySelectorAll("[data-qi]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            answers[Number(btn.dataset.qi)] = Number(btn.dataset.oi);
+            renderModalQuestions();
+          });
+        });
+      }
+      renderModalQuestions();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    document.getElementById("modal-close-btn").addEventListener("click", () => {
+      const m = document.getElementById("quiz-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    });
+
+    // --- Render Pillar 3: Department-Mapped Arsenal ---
+    function renderArsenal() {
+      const mount = document.getElementById("arsenal-mount");
+      const depts = ["الكل", "Forensics", "Malware/RE", "Red Team", "Blue Team"];
+      mount.className = "space-y-6";
+      mount.innerHTML = `
+        <div class="cyber-glass rounded-2xl p-4 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+          <input id="tool-search-input" type="search" value="${esc(state.toolQuery)}" placeholder="ابحث بالأداة أو الأمر (Volatility, Ghidra, Nmap, YARA)..." class="flex-1 max-w-md px-4 py-2.5 rounded-xl bg-slate-950/85 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <div id="tool-dept-tabs" class="flex flex-wrap gap-1.5">
+            ${depts.map((d) => `<button type="button" data-dept="${d}" class="px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${state.toolDept === d ? "bg-cyan-500 text-slate-950" : "bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40"}">${esc(d)}</button>`).join("")}
+          </div>
+        </div>
+        <div id="tools-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>`;
+
+      function drawTools() {
+        const q = state.toolQuery.trim().toLowerCase();
+        const filtered = D.TOOLS.filter((t) => (state.toolDept === "الكل" || t.dept === state.toolDept) && (!q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.dept.toLowerCase().includes(q)));
+        document.getElementById("tools-count").textContent = String(filtered.length);
+        const grid = document.getElementById("tools-cards-grid");
+        grid.innerHTML = filtered.map((t) => `
+          <article class="cyber-glass rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs mb-2">
+                <span class="font-mono text-indigo-300 font-semibold" dir="ltr">${esc(t.dept)}</span>
+                <a href="${esc(t.docUrl)}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-semibold">التوثيق الرسمي ↗</a>
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-1.5">${esc(t.name)}</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">${esc(t.desc)}</p>
+              <div class="space-y-2.5 mb-4">
+                ${t.commands.map((c, idx) => `
+                  <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="text-xs text-slate-400">${esc(c.label)}</span>
+                      <button type="button" data-copy-tool="${t.id}-${idx}" class="px-2.5 py-1 rounded-md bg-slate-800 text-cyan-300 text-xs font-bold hover:bg-slate-700 cursor-pointer">نسخ الأمر</button>
+                    </div>
+                    <pre class="text-xs font-mono text-cyan-300 overflow-x-auto"><code>${esc(c.cmd)}</code></pre>
+                  </div>`).join("")}
+              </div>
+              <div class="space-y-1 text-xs mb-3">
+                ${t.params.map((p) => `<div><code class="font-mono text-emerald-300">${esc(p.f)}</code> <span class="text-slate-500">·</span> <span class="text-slate-300">${esc(p.m)}</span></div>`).join("")}
+              </div>
+            </div>
+            <details class="rounded-xl bg-slate-950/75 border border-slate-800 p-3">
+              <summary class="text-xs font-bold text-emerald-400 cursor-pointer select-none">سكربت مختبر منزلي (${esc(t.labScript.lang.toUpperCase())}) — ${esc(t.labScript.title)}</summary>
+              <div class="mt-3 pt-2 border-t border-slate-800">
+                <div class="flex justify-end mb-2">
+                  <button type="button" data-copy-script="${t.id}" class="px-2.5 py-1 rounded-md bg-slate-800 text-emerald-300 text-xs font-bold hover:bg-slate-700 cursor-pointer">نسخ السكربت</button>
+                </div>
+                <pre class="text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed"><code>${esc(t.labScript.code)}</code></pre>
+              </div>
+            </details>
+          </article>`).join("");
+
+        grid.querySelectorAll("[data-copy-tool]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const raw = btn.dataset.copyTool;
+            const dash = raw.lastIndexOf("-");
+            const tid = raw.slice(0, dash);
+            const idx = Number(raw.slice(dash + 1));
+            const tool = D.TOOLS.find((x) => x.id === tid);
+            if (tool && tool.commands[idx]) copyText(tool.commands[idx].cmd, btn);
+          });
+        });
+        grid.querySelectorAll("[data-copy-script]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tool = D.TOOLS.find((x) => x.id === btn.dataset.copyScript);
+            if (tool) copyText(tool.labScript.code, btn);
+          });
+        });
+      }
+
+      document.getElementById("tool-search-input").addEventListener("input", (e) => { state.toolQuery = e.target.value; drawTools(); });
+      mount.querySelectorAll("[data-dept]").forEach((btn) => {
+        btn.addEventListener("click", () => { state.toolDept = btn.dataset.dept; renderArsenal(); });
+      });
+      drawTools();
+    }
+
+    // --- Render Pillar 4: 7 Interactive Browser Sandboxes ---
+    function renderLabs() {
+      const mount = document.getElementById("labs-mount");
+      mount.className = "space-y-6";
+      const tabs = [
+        ["terminal", "1. محاكي الطرفية"],
+        ["owasp", "2. ثغرات OWASP"],
+        ["dfir", "3. فاحص الأدلة وHex"],
+        ["yara", "4. مختبر YARA والصيد"],
+        ["soc", "5. تحليل سجلات SOC"],
+        ["crypto", "6. التشفير وJWT"],
+        ["entropy", "7. إنتروبيا كلمات المرور"]
+      ];
+      mount.innerHTML = `
+        <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl cyber-glass">
+          ${tabs.map(([id, lbl]) => `<button type="button" data-lab-tab="${id}" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap ${state.activeLab === id ? "bg-gradient-to-l from-cyan-500 to-indigo-500 text-slate-950" : "text-slate-300 hover:text-white hover:bg-slate-800/70"}">${lbl}</button>`).join("")}
+        </div>
+        <div id="lab-stage-inner" class="cyber-glass-strong rounded-2xl p-5 sm:p-6"></div>`;
+
+      mount.querySelectorAll("[data-lab-tab]").forEach((b) => {
+        b.addEventListener("click", () => { state.activeLab = b.dataset.labTab; markLab(state.activeLab); renderLabs(); });
+      });
+      drawActiveLab();
+    }
+
+    function drawActiveLab() {
+      const stage = document.getElementById("lab-stage-inner");
+      const lab = state.activeLab;
+
+      if (lab === "terminal") {
+        const quick = ["help", "ls", "nmap -sV 10.10.20.5", "volatility -f evidence.raw pstree", "exiftool invoice_scan.jpg", "yara rules.yar suspicious.bin", "grep Failed /var/log/auth.log", "base64 -d Q3liZXJOZXh1cw=="];
+        stage.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-extrabold text-white">المختبر 1: محاكي الطرفية السيبرانية</h3>
+            <div class="flex flex-wrap gap-1.5">${quick.map((q) => `<button type="button" data-qcmd="${esc(q)}" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-cyan-300 hover:border-cyan-400 cursor-pointer" dir="ltr">${esc(q)}</button>`).join("")}</div>
+          </div>
+          <div class="rounded-xl bg-[#020617] border border-slate-800 p-4 font-mono text-xs sm:text-sm" dir="ltr">
+            <div id="term-out" class="h-64 overflow-y-auto space-y-2">${state.termLines.map((l) => `<pre class="whitespace-pre-wrap break-words ${l.t === "cmd" ? "text-cyan-400 font-semibold" : "text-slate-200"}">${esc(l.text)}</pre>`).join("")}</div>
+            <form id="term-form" class="mt-3 pt-3 border-t border-slate-800 flex items-center gap-2">
+              <span class="text-emerald-400 font-semibold shrink-0">analyst@cyber-nexus:~$</span>
+              <input id="term-in" type="text" placeholder="nmap, whois, dig, volatility, exiftool, yara, grep, ls, cat, base64, help" class="flex-1 bg-transparent text-slate-100 focus:outline-none" />
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-sans font-bold text-xs cursor-pointer">تنفيذ</button>
+            </form>
+          </div>`;
+
+        const files = {
+          "notes.txt": "Scope: 10.10.20.5 | Architect: Eng. Hosam Marzah\nInspect evidence.raw and /var/log/auth.log",
+          "rules.yar": "rule Dropper { strings: $a = \"VirtualAllocEx\" $b = \"198.51.100.77\" condition: any of them }",
+          "/var/log/auth.log": "Nov 27 14:02:01 web01 sshd: Failed password for root from 198.51.100.77\nNov 27 14:04:15 web01 sshd: Accepted publickey for ops from 10.0.0.5"
+        };
+        const runCmd = (raw) => {
+          const t = raw.trim(); if (!t) return;
+          const [cmd, ...args] = t.split(/\s+/);
+          const c = cmd.toLowerCase();
+          if (c === "clear") { state.termLines = []; drawActiveLab(); return; }
+          let out = "";
+          if (c === "help") out = "Supported commands:\n  nmap, whois, dig, volatility, exiftool, yara, grep, ls, cat, base64, clear, help";
+          else if (c === "ls") out = "notes.txt  evidence.raw  invoice_scan.jpg  suspicious.bin  rules.yar  /var/log/auth.log";
+          else if (c === "cat") out = files[args[0]] || `cat: ${args[0] || ""}: No such file`;
+          else if (c === "grep") {
+            const f = files[args[1]];
+            out = f ? (f.split("\n").filter((l) => l.toLowerCase().includes((args[0] || "").toLowerCase())).join("\n") || "(no match)") : "Usage: grep <pattern> <file>";
+          } else if (c === "nmap") out = `Starting Nmap 7.95\nScan report for ${args[args.length - 1] || "10.10.20.5"}\n22/tcp open ssh OpenSSH 9.6\n80/tcp open http nginx 1.24\n443/tcp open https nginx 1.24`;
+          else if (c === "whois") out = `Domain: ${(args[0] || "cyber-nexus.local").toUpperCase()}\nRegistrar: CyberEdu Registry\nDNSSEC: signedDelegation`;
+          else if (c === "dig") out = `; DiG 9.18 <<>> ${args[0] || "example.com"}\nANSWER: 93.184.216.34 | TXT "v=spf1 -all"`;
+          else if (c === "volatility") out = "Volatility 3 Framework\nPID   PPID  ImageFileName     Offset\n4     0     System            0xfa8001\n512   4     smss.exe          0xfa8024\n2488  1920  winword.exe       0xfa8410\n2912  2488  powershell.exe    0xfa8990 [SUSPICIOUS CHILD]";
+          else if (c === "exiftool") out = `File Name: ${args[0] || "invoice_scan.jpg"}\nFile Type: Win32 EXE (MISMATCH with .jpg extension!)\nMIME Type: application/x-dosexec\nMagic Bytes: 4D 5A (MZ)`;
+          else if (c === "yara") out = "Dropper suspicious.bin\n  0x104:$a: VirtualAllocEx\n  0x218:$b: 198.51.100.77";
+          else if (c === "base64") {
+            const dec = args.includes("-d");
+            const payload = args.filter((x) => x !== "-d").join(" ");
+            try { out = dec ? b64ToUtf8(payload) : utf8ToB64(payload); } catch { out = "base64: invalid input"; }
+          } else out = `${c}: command not found (type "help")`;
+
+          state.termLines.push({ t: "cmd", text: "analyst@cyber-nexus:~$ " + t }, { t: "out", text: out });
+          markLab("terminal");
+          drawActiveLab();
+          const box = document.getElementById("term-out"); if (box) box.scrollTop = box.scrollHeight;
+        };
+        document.getElementById("term-form").addEventListener("submit", (e) => { e.preventDefault(); runCmd(document.getElementById("term-in").value); });
+        stage.querySelectorAll("[data-qcmd]").forEach((b) => b.addEventListener("click", () => runCmd(b.dataset.qcmd)));
+      }
+
+      else if (lab === "owasp") {
+        const ch = D.OWASP_CHALLENGES.find((x) => x.id === state.owaspId) || D.OWASP_CHALLENGES[0];
+        const solved = state.solvedOwasp.includes(ch.id);
+        stage.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-extrabold text-white">المختبر 2: ساحة ثغرات OWASP التفاعلية</h3>
+            <div class="flex flex-wrap gap-1.5">${D.OWASP_CHALLENGES.map((c) => `<button type="button" data-owasp="${c.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${c.id === ch.id ? "bg-indigo-500/25 border-indigo-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"}">${c.id.toUpperCase()} ${state.solvedOwasp.includes(c.id) ? "✓" : ""}</button>`).join("")}</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 mb-4">
+            <div class="text-xs font-mono text-indigo-300 mb-1" dir="ltr">${esc(ch.tag)}</div>
+            <h4 class="text-base font-bold text-white mb-1.5">${esc(ch.title)}</h4>
+            <p class="text-sm text-slate-300 mb-2">${esc(ch.scenario)}</p>
+            <p class="text-xs text-cyan-300 mb-3">تلميح: ${esc(ch.hint)}</p>
+            <form id="owasp-form" class="flex flex-col sm:flex-row gap-2 mb-3">
+              <input id="owasp-in" type="text" value="${ch.id === "idor" ? "102" : ""}" placeholder="أدخل الحمولة أو القيمة..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm font-mono text-white" dir="ltr" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-bold cursor-pointer">اختبار</button>
+            </form>
+            <div class="flex flex-wrap gap-1.5 text-xs">${ch.samples.map((s) => `<button type="button" data-osample="${esc(s)}" class="px-2 py-1 rounded bg-slate-900 border border-slate-800 font-mono text-cyan-300 cursor-pointer" dir="ltr">${esc(s)}</button>`).join("")}</div>
+            ${state.owaspFeedback ? `<div class="mt-3 p-3 rounded-xl border text-xs ${state.owaspFeedback.ok ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200" : "bg-amber-500/15 border-amber-500/40 text-amber-200"}">${esc(state.owaspFeedback.msg)}</div>` : ""}
+          </div>
+          ${solved ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-rose-950/20 border border-rose-500/30"><div class="text-xs font-bold text-rose-300 mb-2">الكود الضعيف (Vulnerable)</div><pre class="text-xs font-mono text-rose-100 overflow-x-auto"><code>${esc(ch.vuln)}</code></pre></div>
+            <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30"><div class="text-xs font-bold text-emerald-300 mb-2">الكود المحصّن (Patched)</div><pre class="text-xs font-mono text-emerald-100 overflow-x-auto"><code>${esc(ch.patch)}</code></pre></div>
+          </div>` : ""}`;
+
+        stage.querySelectorAll("[data-owasp]").forEach((b) => b.addEventListener("click", () => { state.owaspId = b.dataset.owasp; state.owaspFeedback = null; drawActiveLab(); }));
+        stage.querySelectorAll("[data-osample]").forEach((b) => b.addEventListener("click", () => { document.getElementById("owasp-in").value = b.dataset.osample; }));
+        document.getElementById("owasp-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const v = document.getElementById("owasp-in").value.trim().toLowerCase();
+          let ok = false, msg = "لم يتحقق الشرط المطلوب بعد؛ راجع التلميح.";
+          if (ch.id === "sqli" && (v.includes("' or") || v.includes("or 1=1"))) { ok = true; msg = "تم تجاوز التحقق عبر حقن الشرط المنطقي OR!"; }
+          else if (ch.id === "xss" && (v.includes("<script") || v.includes("onerror="))) { ok = true; msg = "تم تأكيد انعكاس حمولة XSS في البيئة المعزولة!"; }
+          else if (ch.id === "idor" && ["1", "100", "101"].includes(v)) { ok = true; msg = `نجح الوصول غير المصرح به لبيانات الحساب #${v}!`; }
+          else if (ch.id === "cmdi" && /[;&|]/.test(v) && /(id|whoami|ls)/.test(v)) { ok = true; msg = "تم حقن أمر النظام: uid=33(www-data) gid=33(www-data)"; }
+          state.owaspFeedback = { ok, msg };
+          if (ok) { if (!state.solvedOwasp.includes(ch.id)) state.solvedOwasp.push(ch.id); markLab("owasp"); saveState(); }
+          drawActiveLab();
+        });
+      }
+
+      else if (lab === "dfir") {
+        const art = D.FORENSICS_ARTIFACTS.find((a) => a.id === state.dfirId) || D.FORENSICS_ARTIFACTS[0];
+        stage.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-extrabold text-white">المختبر 3: فاحص الأدلة الجنائية وترويسات Hex</h3>
+            <div class="flex flex-wrap gap-1.5">${D.FORENSICS_ARTIFACTS.map((a) => `<button type="button" data-dfir="${a.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${a.id === art.id ? "bg-cyan-500 text-slate-950 border-cyan-400" : "bg-slate-900 border-slate-800 text-slate-300"}">${esc(a.title.split(":")[0])} ${state.solvedDfir.includes(a.id) ? "✓" : ""}</button>`).join("")}</div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+            <div class="lg:col-span-7 p-4 rounded-xl bg-[#020617] border border-slate-800">
+              <div class="text-xs font-mono text-cyan-400 mb-2" dir="ltr">Hex Dump &amp; Magic Bytes — ${esc(art.declaredExt)} (${esc(art.size)})</div>
+              <pre class="text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed">${art.hexLines.map(esc).join("\n")}</pre>
+            </div>
+            <div class="lg:col-span-5 p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+              <div><div class="text-xs font-bold text-indigo-300 mb-1">الطوابع الزمنية (Timestamps)</div>
+                <div class="text-xs font-mono text-slate-300 space-y-1" dir="ltr">
+                  <div>Created: ${esc(art.timestamps.created)}</div>
+                  <div>Modified: ${esc(art.timestamps.modified)}</div>
+                  <div>MFT/FN: ${esc(art.timestamps.mftChanged)}</div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-slate-800"><div class="text-xs font-bold text-cyan-300 mb-1">البيانات الوصفية المستخلصة</div>
+                <ul class="text-xs font-mono text-slate-300 space-y-1" dir="ltr">${art.metadata.map((m) => `<li>• ${esc(m)}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 space-y-3">
+            <div class="text-sm font-bold text-white">${esc(art.question)}</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              ${art.options.map((opt, idx) => {
+                const chosen = state.dfirChoice === idx;
+                let cls = "bg-slate-900 border-slate-800 text-slate-200 hover:border-cyan-400/50";
+                if (state.dfirChoice !== null) {
+                  if (idx === art.correctIndex) cls = "bg-emerald-500/20 border-emerald-500/50 text-emerald-200 font-bold";
+                  else if (chosen) cls = "bg-rose-500/20 border-rose-500/50 text-rose-200";
+                }
+                return `<button type="button" data-dfir-opt="${idx}" class="text-right p-3 rounded-xl border text-xs sm:text-sm cursor-pointer ${cls}">${esc(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${state.dfirChoice !== null ? `<div class="p-3 rounded-xl bg-cyan-950/30 border border-cyan-500/30 text-xs text-cyan-200">${esc(art.explanation)}</div>` : ""}
+          </div>`;
+
+        stage.querySelectorAll("[data-dfir]").forEach((b) => b.addEventListener("click", () => { state.dfirId = b.dataset.dfir; state.dfirChoice = null; drawActiveLab(); }));
+        stage.querySelectorAll("[data-dfir-opt]").forEach((b) => b.addEventListener("click", () => {
+          const idx = Number(b.dataset.dfirOpt);
+          state.dfirChoice = idx;
+          if (idx === art.correctIndex && !state.solvedDfir.includes(art.id)) state.solvedDfir.push(art.id);
+          markLab("dfir"); saveState(); drawActiveLab();
+        }));
+      }
+
+      else if (lab === "yara") {
+        const sample = D.YARA_SAMPLES.find((s) => s.id === state.yaraSampleId) || D.YARA_SAMPLES[0];
+        function evaluateRule(ruleText, content) {
+          const strMatches = [...ruleText.matchAll(/\$\w+\s*=\s*"([^"]+)"/g)].map((m) => m[1]);
+          const condMatch = ruleText.match(/condition:\s*([^\n}]+)/i);
+          const cond = condMatch ? condMatch[1].trim().toLowerCase() : "any of them";
+          const matched = strMatches.filter((s) => content.toLowerCase().includes(s.toLowerCase()));
+          let hit = false;
+          if (cond.includes("all of them")) hit = strMatches.length > 0 && matched.length === strMatches.length;
+          else if (cond.includes("2 of them")) hit = matched.length >= 2;
+          else hit = matched.length >= 1;
+          return { strMatches, matched, cond, hit };
+        }
+        function updateYaraResult() {
+          const curSample = D.YARA_SAMPLES.find((s) => s.id === state.yaraSampleId) || D.YARA_SAMPLES[0];
+          const r = evaluateRule(state.yaraRule, curSample.content);
+          const box = document.getElementById("yara-result-box");
+          if (!box) return;
+          box.className = "p-3.5 rounded-xl border text-xs space-y-1 " + (r.hit ? "bg-rose-500/15 border-rose-500/40 text-rose-200" : "bg-emerald-500/15 border-emerald-500/40 text-emerald-200");
+          box.innerHTML = `<div class="font-bold">نتيجة الفحص: ${r.hit ? "ALERT — القاعدة تطابقت (MALICIOUS MATCH)" : "CLEAN — لم يتحقق شرط القاعدة"}</div><div class="font-mono" dir="ltr">Matched (${r.matched.length}/${r.strMatches.length}): ${esc(r.matched.join(", ") || "None")} | Condition: ${esc(r.cond)}</div>`;
+        }
+        stage.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-extrabold text-white">المختبر 4: مختبر قواعد YARA واصطياد التهديدات</h3>
+            <div class="flex flex-wrap gap-1.5">${D.YARA_PRESETS.map((p) => `<button type="button" data-ypreset="${p.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-bold text-cyan-300 hover:border-cyan-400 cursor-pointer">${esc(p.label)}</button>`).join("")}</div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">محرر قاعدة YARA</label>
+              <textarea id="yara-editor" rows="10" class="w-full p-3.5 rounded-xl bg-[#020617] border border-slate-700 text-xs font-mono text-cyan-200 focus:outline-none focus:border-cyan-400" dir="ltr">${esc(state.yaraRule)}</textarea>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-300">العينة أو السجل المختبر</label>
+                <select id="yara-sample-sel" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white" dir="ltr">
+                  ${D.YARA_SAMPLES.map((s) => `<option value="${s.id}" ${s.id === sample.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}
+                </select>
+              </div>
+              <pre id="yara-sample-pre" class="p-3.5 rounded-xl bg-[#020617] border border-slate-800 text-xs font-mono text-slate-200 h-44 overflow-y-auto whitespace-pre-wrap">${esc(sample.content)}</pre>
+              <div id="yara-result-box"></div>
+            </div>
+          </div>`;
+
+        updateYaraResult();
+        stage.querySelectorAll("[data-ypreset]").forEach((b) => b.addEventListener("click", () => {
+          const p = D.YARA_PRESETS.find((x) => x.id === b.dataset.ypreset);
+          if (p) { state.yaraRule = p.rule; document.getElementById("yara-editor").value = p.rule; markLab("yara"); updateYaraResult(); }
+        }));
+        document.getElementById("yara-editor").addEventListener("input", (e) => { state.yaraRule = e.target.value; markLab("yara"); updateYaraResult(); });
+        document.getElementById("yara-sample-sel").addEventListener("change", (e) => {
+          state.yaraSampleId = e.target.value;
+          const curSample = D.YARA_SAMPLES.find((s) => s.id === state.yaraSampleId) || D.YARA_SAMPLES[0];
+          document.getElementById("yara-sample-pre").textContent = curSample.content;
+          markLab("yara");
+          updateYaraResult();
+        });
+      }
+
+      else if (lab === "soc") {
+        const logs = D.SOC_RAW_LOGS.filter((l) => state.socFilter === "ALL" || l.src === state.socFilter);
+        stage.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-extrabold text-white">المختبر 5: تحليل حوادث وسجلات SOC</h3>
+            <div class="flex gap-1.5">${["ALL", "NGINX", "SSHD"].map((f) => `<button type="button" data-socf="${f}" class="px-3 py-1 rounded-lg text-xs font-mono font-bold cursor-pointer ${state.socFilter === f ? "bg-cyan-500 text-slate-950" : "bg-slate-900 text-slate-300 border border-slate-800"}">${f}</button>`).join("")}</div>
+          </div>
+          <div class="rounded-xl bg-[#020617] border border-slate-800 p-4 mb-4 font-mono text-xs overflow-x-auto space-y-1.5" dir="ltr">
+            ${logs.map((l) => `<div class="px-2 py-1 rounded ${l.sev === "CRITICAL" ? "bg-rose-500/15 text-rose-200" : l.sev === "WARN" ? "bg-amber-500/10 text-amber-200" : "text-slate-300"}"><span class="text-slate-500 mr-2">[${l.src}]</span>${esc(l.line)}</div>`).join("")}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+            <input id="soc-ip" type="text" placeholder="IP المهاجم (198.51.100.xx)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white" dir="ltr" />
+            <input id="soc-path" type="text" placeholder="المسار المسرب (/...)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white" dir="ltr" />
+            <input id="soc-code" type="text" placeholder="رمز الاستجابة الناجح (200/404)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white" dir="ltr" />
+          </div>
+          <button id="soc-check-btn" type="button" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-bold cursor-pointer">تحقق من التحقيق</button>
+          <div id="soc-res" class="mt-3 text-xs font-bold text-emerald-300"></div>`;
+
+        stage.querySelectorAll("[data-socf]").forEach((b) => b.addEventListener("click", () => { state.socFilter = b.dataset.socf; drawActiveLab(); }));
+        document.getElementById("soc-check-btn").addEventListener("click", () => {
+          const ip = document.getElementById("soc-ip").value.trim();
+          const path = document.getElementById("soc-path").value.trim();
+          const code = document.getElementById("soc-code").value.trim();
+          const score = (ip === "198.51.100.77" ? 1 : 0) + (path === "/backup.sql" ? 1 : 0) + (code === "200" ? 1 : 0);
+          document.getElementById("soc-res").textContent = `النتيجة: ${score} / 3 — ${score === 3 ? "ممتاز! تم رصد IP المهاجم 198.51.100.77 وسحب /backup.sql برمز 200." : "راجع السطور المميزة بالأحمر والبرتقالي أعلاه."}`;
+          markLab("soc");
+        });
+      }
+
+      else if (lab === "crypto") {
+        const rot13 = (s) => s.replace(/[a-zA-Z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - (c <= "Z" ? 65 : 97) + 13) % 26) + (c <= "Z" ? 65 : 97)));
+        const toHex = (s) => Array.from(new TextEncoder().encode(s)).map((b) => b.toString(16).padStart(2, "0")).join(" ");
+
+        function updateCryptoOutputs() {
+          let out = "";
+          try {
+            if (state.cryptoMode === "b64enc") out = utf8ToB64(state.cryptoInput);
+            else if (state.cryptoMode === "b64dec") out = b64ToUtf8(state.cryptoInput);
+            else if (state.cryptoMode === "hex") out = toHex(state.cryptoInput);
+            else if (state.cryptoMode === "url") out = encodeURIComponent(state.cryptoInput);
+            else out = rot13(state.cryptoInput);
+          } catch { out = "صيغة إدخال غير صالحة"; }
+          const outEl = document.getElementById("crypto-out");
+          if (outEl) outEl.value = out;
+
+          let jwtText = "";
+          try {
+            const parts = state.jwtInput.trim().split(".");
+            const norm = (x) => x.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(x.length / 4) * 4, "=");
+            jwtText = "Header:\n" + JSON.stringify(JSON.parse(b64ToUtf8(norm(parts[0]))), null, 2) + "\nPayload:\n" + JSON.stringify(JSON.parse(b64ToUtf8(norm(parts[1]))), null, 2);
+          } catch { jwtText = "JWT غير صالح"; }
+          const jwtEl = document.getElementById("jwt-out");
+          if (jwtEl) jwtEl.textContent = jwtText;
+
+          if (window.crypto && window.crypto.subtle) {
+            window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(state.cryptoInput)).then((buf) => {
+              const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+              const sb = document.getElementById("sha-box");
+              if (sb) sb.textContent = "SHA-256: " + hex;
+            }).catch(() => {});
+          }
+        }
+
+        stage.innerHTML = `
+          <h3 class="text-lg font-extrabold text-white mb-4">المختبر 6: معمل التشفير والترميز وفحص JWT</h3>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+            <div class="space-y-2">
+              <textarea id="crypto-in" rows="3" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white" dir="ltr">${esc(state.cryptoInput)}</textarea>
+              <div id="crypto-modes" class="flex flex-wrap gap-1.5">
+                ${[["b64enc","Base64 Enc"],["b64dec","Base64 Dec"],["hex","Hex"],["url","URL Enc"],["rot13","ROT13"]].map(([m,l]) => `<button type="button" data-cmode="${m}" class="px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer ${state.cryptoMode === m ? "bg-cyan-500 text-slate-950 font-bold" : "bg-slate-900 text-slate-300 border border-slate-800"}">${l}</button>`).join("")}
+              </div>
+            </div>
+            <div class="space-y-2">
+              <textarea id="crypto-out" readonly rows="3" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-300" dir="ltr"></textarea>
+              <div id="sha-box" class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-cyan-300 break-all" dir="ltr">SHA-256: computing...</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 space-y-2">
+            <label class="block text-xs font-bold text-indigo-300">محلل JWT</label>
+            <input id="jwt-in" type="text" value="${esc(state.jwtInput)}" class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-cyan-200" dir="ltr" />
+            <pre id="jwt-out" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 overflow-x-auto"></pre>
+          </div>`;
+
+        updateCryptoOutputs();
+        document.getElementById("crypto-in").addEventListener("input", (e) => { state.cryptoInput = e.target.value; markLab("crypto"); updateCryptoOutputs(); });
+        document.getElementById("jwt-in").addEventListener("input", (e) => { state.jwtInput = e.target.value; markLab("crypto"); updateCryptoOutputs(); });
+        stage.querySelectorAll("[data-cmode]").forEach((b) => b.addEventListener("click", () => {
+          state.cryptoMode = b.dataset.cmode;
+          stage.querySelectorAll("[data-cmode]").forEach((x) => {
+            x.className = "px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer " + (x.dataset.cmode === state.cryptoMode ? "bg-cyan-500 text-slate-950 font-bold" : "bg-slate-900 text-slate-300 border border-slate-800");
+          });
+          markLab("crypto");
+          updateCryptoOutputs();
+        }));
+      }
+
+      else if (lab === "entropy") {
+        const fmt = (sec) => !isFinite(sec) || sec > 3e16 ? "أكثر من مليار سنة" : sec < 1 ? "أقل من ثانية!" : sec < 3600 ? Math.round(sec / 60) + " دقيقة" : sec < 86400 ? Math.round(sec / 3600) + " ساعة" : sec < 31536000 ? Math.round(sec / 86400) + " يوم" : (sec / 31536000).toFixed(1) + " سنة";
+        function updateEntropyMetrics() {
+          const pw = state.pwInput;
+          let pool = 0;
+          if (/[a-z]/.test(pw)) pool += 26;
+          if (/[A-Z]/.test(pw)) pool += 26;
+          if (/[0-9]/.test(pw)) pool += 10;
+          if (/[^a-zA-Z0-9]/.test(pw)) pool += 32;
+          const bits = pw.length && pool ? (pw.length * Math.log2(pool)) : 0;
+          const combos = pool ? Math.pow(pool, pw.length) : 0;
+          const rating = bits >= 80 ? "فائقة القوة" : bits >= 60 ? "قوية" : bits >= 40 ? "متوسطة" : "ضعيفة جدًا";
+          const box = document.getElementById("entropy-metrics");
+          if (!box) return;
+          box.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800"><div class="text-xs text-slate-400">الإنتروبيا</div><div class="text-xl font-extrabold text-cyan-400 font-mono tabular-nums mt-1">${bits.toFixed(1)} bits</div></div>
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800"><div class="text-xs text-slate-400">التقييم</div><div class="text-xl font-extrabold text-emerald-400 mt-1">${rating}</div></div>
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800"><div class="text-xs text-slate-400">كسر GPU أوفلاين</div><div class="text-sm font-bold text-indigo-300 mt-2">${fmt(combos / 2e10)}</div></div>
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800"><div class="text-xs text-slate-400">كسر Bcrypt</div><div class="text-sm font-bold text-cyan-300 mt-2">${fmt(combos / 2e4)}</div></div>`;
+        }
+        stage.innerHTML = `
+          <h3 class="text-lg font-extrabold text-white mb-4">المختبر 7: محلل إنتروبيا كلمات المرور وزمن الكسر</h3>
+          <input id="pw-in" type="text" value="${esc(state.pwInput)}" class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-base font-mono text-white mb-4" dir="ltr" />
+          <div id="entropy-metrics" class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center"></div>`;
+        updateEntropyMetrics();
+        document.getElementById("pw-in").addEventListener("input", (e) => { state.pwInput = e.target.value; markLab("entropy"); updateEntropyMetrics(); });
+      }
+    }
+
+    // --- Render Pillar 5: MITRE & Glossary ---
+    function renderMitreGlossary() {
+      const mount = document.getElementById("mitre-glossary-mount");
+      mount.className = "space-y-12";
+      const tactic = D.MITRE_TACTICS.find((t) => t.id === state.mitreId) || D.MITRE_TACTICS[0];
+      const q = state.glossaryQuery.trim().toLowerCase();
+      const terms = D.GLOSSARY.filter((g) => !q || g[0].toLowerCase().includes(q) || g[1].toLowerCase().includes(q) || g[2].toLowerCase().includes(q));
+
+      mount.innerHTML = `
+        <div>
+          <p class="text-sm font-semibold text-indigo-400 mb-1.5">الركيزة الخامسة · دليل MITRE ATT&amp;CK</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">مصفوفة التكتيكات والضوابط الدفاعية</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+            ${D.MITRE_TACTICS.map((t) => `<button type="button" data-mitre="${t.id}" class="p-3 rounded-xl border text-right cursor-pointer ${t.id === tactic.id ? "cyber-glass-strong border-indigo-400 text-white" : "bg-slate-900/60 border-slate-800 text-slate-300"}"><div class="text-[11px] font-mono text-cyan-400" dir="ltr">${t.id}</div><div class="text-xs font-bold mt-0.5">${esc(t.ar)}</div></button>`).join("")}
+          </div>
+          <div class="cyber-glass rounded-2xl p-6 space-y-4">
+            <div><span class="text-xs font-mono text-cyan-400" dir="ltr">${tactic.id} · ${esc(tactic.en)}</span><h3 class="text-xl font-extrabold text-white">${esc(tactic.ar)}</h3><p class="text-sm text-slate-300 mt-1">${esc(tactic.goal)}</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800"><div class="font-bold text-indigo-300 mb-2">التقنيات الشائعة</div>${tactic.techs.map((x) => `<div class="font-mono text-slate-200 mb-1" dir="ltr">• ${esc(x)}</div>`).join("")}</div>
+              <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800"><div class="font-bold text-amber-300 mb-2">إشارات الرصد</div>${tactic.signals.map((x) => `<div class="text-slate-300 mb-1">• ${esc(x)}</div>`).join("")}</div>
+              <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800"><div class="font-bold text-emerald-300 mb-2">الضوابط الدفاعية</div>${tactic.mitigations.map((x) => `<div class="text-slate-300 mb-1">✓ ${esc(x)}</div>`).join("")}</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+            <div><h2 class="text-2xl font-extrabold text-white">القاموس السيبراني الشامل (${D.GLOSSARY.length} مصطلحًا)</h2></div>
+            <input id="gloss-search" type="search" value="${esc(state.glossaryQuery)}" placeholder="ابحث عن مصطلح (Zero-Day, YARA, Kerberoasting)..." class="w-full md:w-80 px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div id="gloss-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 max-h-[460px] overflow-y-auto pr-1">
+            ${terms.map((g) => `<div class="cyber-glass rounded-xl p-4"><div class="text-sm font-mono font-bold text-cyan-300" dir="ltr">${esc(g[0])}</div><div class="text-sm font-bold text-white mt-0.5 mb-1">${esc(g[1])}</div><p class="text-xs text-slate-300 leading-relaxed">${esc(g[2])}</p></div>`).join("")}
+          </div>
+        </div>`;
+
+      mount.querySelectorAll("[data-mitre]").forEach((b) => b.addEventListener("click", () => { state.mitreId = b.dataset.mitre; renderMitreGlossary(); }));
+      document.getElementById("gloss-search").addEventListener("input", (e) => {
+        state.glossaryQuery = e.target.value;
+        const ql = state.glossaryQuery.trim().toLowerCase();
+        const filtered = D.GLOSSARY.filter((g) => !ql || g[0].toLowerCase().includes(ql) || g[1].toLowerCase().includes(ql) || g[2].toLowerCase().includes(ql));
+        document.getElementById("gloss-grid").innerHTML = filtered.map((g) => `<div class="cyber-glass rounded-xl p-4"><div class="text-sm font-mono font-bold text-cyan-300" dir="ltr">${esc(g[0])}</div><div class="text-sm font-bold text-white mt-0.5 mb-1">${esc(g[1])}</div><p class="text-xs text-slate-300 leading-relaxed">${esc(g[2])}</p></div>`).join("");
+      });
+    }
+
+    // --- Render Pillar 6: Mentorship & Ethical Charter ---
+    function renderCharter() {
+      const mount = document.getElementById("charter-mount");
+      mount.className = "grid grid-cols-1 lg:grid-cols-2 gap-6";
+      mount.innerHTML = `
+        <div class="cyber-glass-strong rounded-2xl p-6">
+          <h3 class="text-xl font-extrabold text-white mb-4">خارطة التوجيه المهني — <span class="font-mono text-cyan-300" dir="ltr">Eng. Hosam Marzah</span></h3>
+          <div class="space-y-3">
+            ${D.MENTORSHIP_CHARTER.blueprint.map((b) => `<div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800"><div class="text-sm font-bold text-cyan-300 mb-1">${esc(b.t)}</div><p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(b.d)}</p></div>`).join("")}
+          </div>
+        </div>
+        <div class="cyber-glass-strong rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-extrabold text-white mb-4">ميثاق السيادة الأخلاقية والقانونية</h3>
+            <ul class="space-y-3 mb-6">
+              ${D.MENTORSHIP_CHARTER.charter.map((r) => `<li class="flex items-start gap-2 text-sm text-slate-300 leading-relaxed"><span class="text-emerald-400 font-bold">✓</span><span>${esc(r)}</span></li>`).join("")}
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/30 text-xs text-emerald-200 leading-relaxed">
+            الاحتراف الحقيقي يُقاس بقدرتك على حماية الأنظمة والمجتمع بوعي ومسؤولية قانونية كاملة.
+            <div class="font-mono text-cyan-300 mt-1.5" dir="ltr">Architected &amp; Developed by Eng. Hosam Marzah</div>
+          </div>
+        </div>`;
+    }
+
+    const mountMap = {
+      specs: renderSpecs,
+      arsenal: renderArsenal,
+      labs: renderLabs,
+      mitreGlossary: renderMitreGlossary,
+      charter: renderCharter
+    };
+
+    function mountSection(key) {
+      if (state.mounted[key]) return;
+      state.mounted[key] = true;
+      mountMap[key]();
+    }
+
+    // Immediate mount for initial above/near-fold section + On-Demand Lazy Rendering via IntersectionObserver
+    updateStats();
+    mountSection("specs");
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const key = entry.target.getAttribute("data-lazy-section");
+            if (key) mountSection(key);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "350px 0px" });
+
+      document.querySelectorAll("[data-lazy-section]").forEach((el) => {
+        if (el.getAttribute("data-lazy-section") !== "specs") io.observe(el);
+      });
+    } else {
+      Object.keys(mountMap).forEach(mountSection);
+    }
+
+    // Ensure nav anchor clicks immediately mount target section
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const target = document.querySelector(a.getAttribute("href"));
+        const key = target && target.getAttribute("data-lazy-section");
+        if (key) mountSection(key);
+      });
+    });
+  });
+  </script>
+</body>
+</html>
